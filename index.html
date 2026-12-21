@@ -18,13 +18,13 @@ p{margin-bottom:14px;max-width:720px}
 .btn.m{background:var(--mostaza);color:var(--texto)}
 .btn.m:hover{background:var(--azul);color:#fff}
 /* portada */
-.h3{position:relative;min-height:100vh;padding:56px 24px 40px;background:#22122A url(img/presenters.png) center top/auto 118% no-repeat;color:#fff;overflow:hidden}
+.h3{position:relative;min-height:100vh;padding:56px 24px 40px;background:#22122A url(img/presenters-large.jpg) center top/auto 820px no-repeat;color:#fff;overflow:hidden}
 .h3::before{content:"";position:absolute;inset:0 0 auto 0;height:44%;background:linear-gradient(180deg,#22122A 0%,#22122A 30%,rgba(34,18,42,0) 100%);pointer-events:none}
 .h3::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(0deg,#22122A 0%,#22122A 40%,rgba(34,18,42,0) 100%);pointer-events:none}
 .h3>*{position:relative;z-index:1}
 .h3 .kicker{color:var(--menta);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;text-align:center}
 .h3 h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(46px,8vw,112px);line-height:1.05;text-align:center;white-space:nowrap;margin-top:10px}
-.h3 .lead{font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);text-align:center;margin-top:8px}
+.h3 .lead{font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);text-align:center;margin-top:8px;max-width:none}
 .h3 .sup{position:absolute;bottom:14px;left:24px;right:24px;padding:18px 0 6px;background:radial-gradient(ellipse 58% 75% at 50% 45%,rgba(34,18,42,.62) 0%,rgba(34,18,42,0) 100%)}
 .h3 .sup p{text-align:center;margin:0 0 6px;color:#fff;max-width:none;text-shadow:0 1px 12px rgba(34,18,42,.95),0 0 2px rgba(34,18,42,.7)}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--menta);max-width:920px;margin:0 auto}
@@ -124,9 +124,10 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
 </style></head><body>
 
 <header class="h3">
+  <div style="text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">Un espacio de Thinking Insightful</div>
   <div class="kicker">Encuentro virtual · 28 y 30 de diciembre de 2026</div>
   <h1>Ágora de campeones</h1>
-  <p class="lead">De lo que te propones a lo que haces existir.</p>
+  <p class="lead">De lo que te propones a lo que haces existir</p>
   <div class="sup">
     <p id="etiqueta">Próxima sesión: <b id="nombre-sesion">lunes 28 de diciembre, 9:00 a. m.</b></p>
     <div class="cd"><div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div></div>
@@ -153,7 +154,7 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
     <li><b>2</b><span>Comprender qué puede llegar a existir en tu vida a través de aquello que te propones.</span></li>
     <li><b>3</b><span>Reconocerte en posibilidades que anteriormente te resultaban inaccesibles.</span></li>
   </ol>
- <div style="margin-top:10px"> <p>Formula tus propósitos de 2027 a través de los principios aprendidos en este encuentro<p></div>
+  <div style="margin-top:10px"><p>Formula tus propósitos de 2027 a través de los principios aprendidos en este encuentro</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -177,7 +178,7 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
   </div>
   <p class="resumen" id="resumen">Selecciona un horario y continúa con tu inscripción.</p>
   <p style="font-size:15px;color:var(--gris)">Hora de Colombia · Encuentro virtual · Duración de 2 horas</p>
-  <div class="valor">Valor de participación<b>50.000 COP o 15 USD</b><span style="display:block;font-size:14px;color:var(--gris);margin-top:4px">Por persona, para la fecha y el horario elegido.</span></div>
+  <div class="valor">Valor de participación<b>50.000 COP o 15 USD</b><span style="display:block;font-size:14px;color:var(--gris);margin-top:4px">Por persona, para la fecha y el horario elegido.</span><span style="display:block;font-size:16px;font-weight:700;color:var(--texto);margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)">Puedes pagar por transferencia bancaria (Colombia o Venezuela), Bre-B (Colombia) o USDC/USDT (internacional). <a href="#opciones-pago" style="color:var(--azul);font-weight:400">¿Ninguna te sirve? Haz clic aquí</a></span></div>
   <div style="margin-top:20px"><a class="btn m" id="ins" href="#datos">Reservar mi cupo</a></div>
 </div></section>
 
@@ -230,7 +231,7 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
       </div>
       <div class="enviar">
         <button type="submit" class="btn m">Enviar mis datos</button>
-        <p class="ok-envio" id="ok-envio" style="display:none">Listo, recibimos tus datos. Ahora continúa con el pago.</p>
+        <p class="ok-envio" id="ok-envio" style="display:none"></p>
         <p class="error-envio" id="error-envio" style="display:none">Hubo un problema al enviar. Escríbenos por WhatsApp y lo resolvemos.</p>
       </div>
     </div>
@@ -238,22 +239,13 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
   <p class="tail">Tu inscripción será efectiva una vez realizado el pago.</p>
 </div></section>
 
-<section id="pagos"><div class="wrap">
-  <h2>Elige cómo pagar</h2>
-  <div class="F2">
-    <div>Bre-B<span><button type="button" class="copiar" data-copiar="@Alejandra.RG">Copiar llave</button></span></div>
-    <div>Banco venezolano<span><span class="pend">[banco, tipo de cuenta, titular]</span></span></div>
-    <div>USDC / USDT<span>Escríbeme por WhatsApp: <button type="button" class="copiar" data-copiar="@alejandrarodriguez">Copiar usuario</button></span></div>
-  </div>
-  <p style="margin-top:20px;font-size:15px;color:var(--gris)">¿Necesitas otra opción de pago? Escríbeme por WhatsApp: <button type="button" class="copiar" data-copiar="@alejandrarodriguez">Copiar usuario</button></p>
-</div></section>
-
 <section id="preguntas"><div class="wrap G1">
   <div class="label" style="color:var(--rosa)">Preguntas</div>
   <h2>Por si aún tienes dudas</h2>
   <details open><summary>¿Por qué este encuentro es necesario e indispensable para mí?</summary><p>Porque al final esto no es sobre ideas, es sobre tu vida: tus decisiones, tu trabajo, tus relaciones, qué pasa en 2027.</p><p>Lo que aprendas aquí y hoy es lo que te va a abrir puertas para que conviertas tu vida en algo que se cumple. Recuerda que la teoría no es suficiente para alcanzar lo que buscas.</p><p>Aprende a identificarlo ahora, y no dejarlo para después. Recuerda que cada año que pasas repitiendo lo mismo es un año que no vuelve, y el tiempo no lo va a resolver por ti.</p></details>
   <details><summary>¿Hay algo después?</summary><p>Sí. Lo que sigue depende de ti: el cambio real se logra con continuidad, aprendizaje y aplicación, los tres juntos. Por eso, si quieres llevarlo más allá de estas dos horas, puedes sumarte a nuestros programas individuales. Escríbenos con tus preguntas y te damos todos los detalles.</p></details>
-  <details><summary>¿Cómo recibo el acceso?</summary><p>Toda la información llegará al correo que registraste y también por WhatsApp.</p></details>
+  <details><summary>¿Cómo recibo el acceso?</summary><p>Toda la información llegará al correo que registraste.</p></details>
+  <details id="opciones-pago"><summary>¿Qué opciones de pago hay?</summary><p>Transferencia bancaria en Colombia, transferencia bancaria en Venezuela, Bre-B (Colombia) o USDC/USDT. Te enviamos los detalles exactos de cada una por correo apenas completes tu inscripción. Si ninguna te sirve, contáctanos personalmente y buscamos otra opción contigo.</p></details>
   <details><summary>¿Puedo cambiar de horario?</summary><p>Sí, siempre y cuando sea con al menos 12 horas de antelación si se trata de cambio de día. Si es cambio de horario el mismo día, debes hacerlo al menos con 4 horas de anterioridad. Cuando el cambio se haya realizado, te enviaremos de nuevo los datos. De todas formas, si tienes dudas, no dudes en <a href="mailto:a.rodriguez@thinkinginsightful.com">contactarnos directamente</a>.</p></details>
   <details><summary>¿Tengo otra pregunta?</summary><p>Contáctanos directamente <a href="mailto:a.rodriguez@thinkinginsightful.com">aquí</a> con tu duda.</p></details>
 </div></section>
@@ -269,6 +261,18 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
 <footer><div class="wrap">Thinking Insightful · a.rodriguez@thinkinginsightful.com</div></footer>
 
 <script>
+function abrirDetallePorHash(){
+  var el = document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === 'DETAILS'){
+    el.open = true;
+    setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 50);
+  }
+}
+window.addEventListener('hashchange', abrirDetallePorHash);
+abrirDetallePorHash();
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(){ setTimeout(abrirDetallePorHash, 0); });
+});
   var sesiones = {
     s1: { t: Date.UTC(2026,11,28,14,0), nombre: 'lunes 28 de diciembre, 9:00 a. m.' },
     s2: { t: Date.UTC(2026,11,28,20,0), nombre: 'lunes 28 de diciembre, 3:00 p. m.' },
@@ -339,7 +343,10 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
       entero: document.getElementById('f-entero').value
     };
     fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(datos) })
-      .then(function(){ ok.style.display = 'block'; ev.target.reset(); })
+      .then(function(){
+        ok.textContent = '¡Perfecto, recibimos tus datos! Te enviamos un correo con los detalles para realizar el pago a ' + datos.email + '. Cuando lo recibamos, tu inscripción queda confirmada y recibirás la invitación al encuentro con el acceso.';
+        ok.style.display = 'block'; ev.target.reset();
+      })
       .catch(function(){ err.style.display = 'block'; });
   });
 </script>
