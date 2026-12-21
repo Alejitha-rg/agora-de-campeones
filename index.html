@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ágora de campeones – landing</title>
+<style>
+:root{--violeta:#8B75EC;--azul:#4982F8;--menta:#57E6CE;--rosa:#F07194;--mostaza:#EDB91B;--texto:#1F1B26;--gris:#6B6575;--linea:#E6E2EE;--crema:#FBF8F4;--oscuro:#22122A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,system-ui,sans-serif;background:#fff;color:var(--texto);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+section{padding:80px 0;border-top:1px solid var(--linea)}
+.label{color:var(--azul);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h2{font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5.4vw,58px);line-height:1.15;margin:12px 0 22px}
+p{margin-bottom:14px;max-width:720px}
+.pend{background:#FFF1B8;padding:0 4px}
+.btn{display:inline-block;background:var(--texto);color:#fff;text-decoration:none;font-weight:700;padding:16px 28px;margin:6px 10px 6px 0;border:0;font-size:17px;cursor:pointer}
+.btn:hover{background:var(--violeta)}
+.btn.ghost{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 2px var(--texto)}
+.btn.m{background:var(--mostaza);color:var(--texto)}
+.btn.m:hover{background:var(--azul);color:#fff}
+/* portada */
+.h3{position:relative;min-height:100vh;padding:56px 24px 40px;background:#22122A url(img/presenters.png) center top/auto 118% no-repeat;color:#fff;overflow:hidden}
+.h3::before{content:"";position:absolute;inset:0 0 auto 0;height:44%;background:linear-gradient(180deg,#22122A 0%,#22122A 30%,rgba(34,18,42,0) 100%);pointer-events:none}
+.h3::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(0deg,#22122A 0%,#22122A 40%,rgba(34,18,42,0) 100%);pointer-events:none}
+.h3>*{position:relative;z-index:1}
+.h3 .kicker{color:var(--menta);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;text-align:center}
+.h3 h1{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(46px,8vw,112px);line-height:1.05;text-align:center;white-space:nowrap;margin-top:10px}
+.h3 .lead{font-family:'Roboto Serif',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);text-align:center;margin-top:8px}
+.h3 .sup{position:absolute;bottom:14px;left:24px;right:24px;padding:18px 0 6px;background:radial-gradient(ellipse 58% 75% at 50% 45%,rgba(34,18,42,.62) 0%,rgba(34,18,42,0) 100%)}
+.h3 .sup p{text-align:center;margin:0 0 6px;color:#fff;max-width:none;text-shadow:0 1px 12px rgba(34,18,42,.95),0 0 2px rgba(34,18,42,.7)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--menta);max-width:920px;margin:0 auto}
+.cd div{text-align:center;padding:6px 4px}
+.cd b{display:block;font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,44px);line-height:1;color:var(--menta);text-shadow:0 2px 16px rgba(34,18,42,.95),0 0 2px rgba(34,18,42,.6)}
+.cd span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-top:6px;text-shadow:0 1px 10px rgba(34,18,42,.95)}
+.h3 .row{text-align:center;margin-top:12px}
+.h3 .btn{background:var(--mostaza);color:var(--oscuro)}
+.h3 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+/* A3 */
+.A3{display:grid;grid-template-columns:1fr 1.3fr;gap:36px}
+.A3 h2{font-size:clamp(26px,3vw,32px)}
+/* B1 */
+.B1 ol{list-style:none}
+.B1 li{display:grid;grid-template-columns:70px 1fr;padding:16px 0;border-bottom:1px solid var(--linea);font-size:18px}
+.B1 li b{font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:34px;color:var(--violeta);line-height:1}
+/* C1 */
+.C1{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.C1 div{background:var(--crema);padding:26px}
+.C1 .sq{width:120px;height:120px;object-fit:cover;display:block;margin:0 auto 16px}
+.C1 h3{font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:24px}
+.C1 small{display:block;font-weight:700;color:var(--gris);margin:4px 0 10px}
+.C1 p{font-size:15px;color:var(--gris);margin:0}
+.C1 h3,.C1 small{text-align:center}
+.C1 a{color:var(--violeta);font-weight:700;text-decoration:none}
+.cierrePresentadores{margin-top:26px}
+/* D (horarios) */
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.slots input{position:absolute;opacity:0;pointer-events:none}
+.slots label{display:block;padding:22px;border:2px solid var(--linea);cursor:pointer;transition:all .2s;position:relative}
+.slots label:hover{border-color:var(--azul)}
+.slots input:checked + label{border-color:var(--menta);background:#EAFBF8}
+.slots label b{display:block;font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:26px}
+.slots label small{color:var(--gris);font-size:14px}
+.resumen{margin-top:22px;font-size:18px}
+.valor{margin-top:24px;padding:24px;background:var(--crema);border-left:8px solid var(--menta);max-width:720px}
+.valor b{font-size:24px;display:block;margin-top:6px}
+/* E4 */
+.E4{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;background:var(--oscuro);color:#fff}
+.E4 div{padding:26px 24px;font-size:16px}
+.E4 div+div{border-left:1px solid #3B2A4A}
+.E4 div:nth-child(1) b{color:var(--menta)}
+.E4 div:nth-child(2) b{color:var(--rosa)}
+.E4 div:nth-child(3) b{color:var(--azul)}
+.E4 b{display:block;font-family:'Roboto Serif',Georgia,serif;font-weight:400;font-size:34px;color:var(--mostaza)}
+.E4 .pend{color:var(--texto)}
+.tail{margin-top:20px}
+.formcard{background:var(--oscuro);color:#fff}
+.formcard .campos{padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}
+.campo{margin:0}
+.campo.full{grid-column:1/-1}
+.campo label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--menta);font-weight:700;margin-bottom:10px}
+.campo input,.campo select{width:100%;padding:10px 2px;border:0;border-bottom:2px solid #3B2A4A;font-family:Roboto,sans-serif;font-size:18px;background:transparent;color:#fff}
+.campo input::placeholder{color:#8A7B94}
+.campo input:focus,.campo select:focus{outline:none;border-bottom-color:var(--mostaza)}
+.campo select option{color:#000}
+.campo.tel .filas{display:flex;align-items:flex-end;gap:14px}
+.campo.tel select{width:100px;flex:none;padding-left:0;font-size:18px}
+.campo.tel input{flex:1}
+.formcard .enviar{padding:0 36px 36px}
+.formcard .enviar .btn{width:100%;text-align:center;margin:0}
+.ok-envio{color:var(--menta);font-weight:700;margin-top:14px}
+.error-envio{color:var(--rosa);font-weight:700;margin-top:14px}
+@media(max-width:700px){.formcard .campos{grid-template-columns:1fr}}
+/* F2 */
+.F2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.F2 .pagar{color:var(--violeta);text-decoration:none;font-weight:700}
+.F2 .pagar::after{content:" \2192"}
+.F2 button.copiar{background:none;border:0;padding:0;font-family:Roboto,sans-serif;font-size:14px;font-weight:700;color:var(--violeta);cursor:pointer}
+.F2 div{background:var(--crema);padding:26px 20px;font-family:'Roboto Serif',Georgia,serif;font-size:24px;border-bottom:4px solid var(--violeta)}
+.F2 div:nth-child(1){border-bottom-color:var(--azul)}
+.F2 div:nth-child(2){border-bottom-color:var(--menta)}
+.F2 div:nth-child(3){border-bottom-color:var(--rosa)}
+.F2 div:nth-child(4){border-bottom-color:var(--mostaza)}
+.F2 div span{display:block;font-family:Roboto,sans-serif;font-size:14px;color:var(--gris);margin-top:6px}
+/* G1 */
+.G1 details{border-bottom:1px solid var(--linea);padding:16px 0}
+.G1 summary{font-family:'Roboto Serif',Georgia,serif;font-size:21px;cursor:pointer}
+.G1 details p{margin-top:10px;color:var(--gris)}
+/* H2 */
+.H2{background:var(--oscuro);color:#fff;padding:0}
+.H2 .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding-top:50px;padding-bottom:50px}
+.H2 h2{color:#fff;font-style:italic;font-size:clamp(30px,3.6vw,40px);margin:0}
+.H2 .btn{display:block;text-align:center;margin:0 0 10px}
+.H2 .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff;background:transparent}
+footer{padding:40px 0;font-size:14px;color:var(--gris)}
+@media(max-width:700px){
+.h3 h1{white-space:normal}
+.A3,.C1,.F2,.H2 .wrap,.E4{grid-template-columns:1fr}
+.E4 div+div{border-left:0;border-top:1px solid #3B2A4A}
+.cd{grid-template-columns:repeat(2,1fr)}
+.h3 .sup{position:relative;margin-top:30px}
+.h3{min-height:auto;padding-bottom:32px}
+.h3 .sup .cd{margin-top:14px}
+.h3 .row .btn{display:block;margin:8px 0}
+}
+</style></head><body>
+
+<header class="h3">
+  <div class="kicker">Encuentro virtual · 28 y 30 de diciembre de 2026</div>
+  <h1>Ágora de campeones</h1>
+  <p class="lead">De lo que te propones a lo que haces existir.</p>
+  <div class="sup">
+    <p id="etiqueta">Próxima sesión: <b id="nombre-sesion">lunes 28 de diciembre, 9:00 a. m.</b></p>
+    <div class="cd"><div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div></div>
+    <div class="row"><a class="btn" href="#horarios">Reserva tu lugar hoy</a><a class="btn ghost" href="#preguntas">Tengo preguntas</a></div>
+  </div>
+</header>
+
+<section><div class="wrap A3">
+  <div><div class="label">Desde dónde pensamos 2027</div><h2>¿Desde dónde estás pensando tu 2027?</h2></div>
+  <div>
+    <p>Dentro de pocos días estarás ante un nuevo año. Probablemente ya estés considerando qué quieres conseguir, qué deseas cambiar y a qué dedicarás tus esfuerzos.</p>
+    <p>Pero ¿qué ocurriría con esos propósitos si tuvieras acceso a entendimientos que todavía desconoces?</p>
+    <p>Aquello que hoy consideras posible interviene directamente en lo que te propones. Ampliar ese entendimiento puede abrir posibilidades profesionales, personales y de vida que hasta ahora ni siquiera habías contemplado.</p>
+    <p><b>Por eso creamos el Ágora de campeones:</b> un encuentro en el que podrás aprender y experimentar principios que te permitirán concebir tus propósitos desde otras coordenadas.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label" style="color:var(--rosa)">¿Qué vas a experimentar?</div>
+  <h2>Dos horas para darle a tus propósitos otra concepción y otro lugar de partida</h2>
+  <p>Durante dos horas, pondremos al servicio de tu vida la conjunción de dos disciplinas que abren un campo extraordinario de aprendizaje. A través de la enseñanza, los símbolos, la observación y la experimentación, podrás:</p>
+  <ol class="B1" style="margin-top:20px">
+    <li><b>1</b><span>Ampliar lo que eres capaz de concebir para tu futuro.</span></li>
+    <li><b>2</b><span>Comprender qué puede llegar a existir en tu vida a través de aquello que te propones.</span></li>
+    <li><b>3</b><span>Reconocerte en posibilidades que anteriormente te resultaban inaccesibles.</span></li>
+    <li><b>4</b><span>Aprender principios que orienten tus decisiones y tus actos durante el desarrollo de tus propósitos.</span></li>
+    <li><b>5</b><span>Formular tus propósitos de 2027 desde los entendimientos adquiridos en el encuentro.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label" style="color:var(--violeta)">Quienes te acompañarán</div>
+  <h2>Dos disciplinas que se encuentran en algo mayor: lo que puedes hacer existir.</h2>
+  <div class="C1">
+    <div><img class="sq" src="img/alejandra.jpg" alt="Alejandra Rodríguez"><h3>Alejandra Rodríguez</h3><small>Consultora y formadora para la vida</small><p>Con más de dieciséis años de trabajo internacional en tecnología y gestión de equipos, aprendí que lo que una persona puede crear depende de desde dónde piensa y organiza sus decisiones.</p><p style="margin-top:12px">Hoy enseño principios que ayudan a ordenar esos pensamientos. Cuando nuestros actos reflejan esos principios, se crean nuevos universos.</p><p style="margin-top:12px">Tengo variados estudios en ingeniería, una larga experiencia en consultoría, formación en desarrollo profesional y personal, y un máster en coaching, inteligencia emocional y PNL. Creé mis propias actividades y programas: <i>Vivir con Sentido</i> y <i>Vive tu Propósito</i>. Acompaño de forma personalizada a quienes deciden tomar responsabilidad de crear vida en sus vidas.</p></div>
+    <div><img class="sq" src="img/thespis.jpg" alt="Thespis Ramírez"><h3>Thespis Ramírez</h3><small>Consultor de medios y comunicador</small><p>Soy locutor, escritor y comunicador, y hago de la palabra mi oficio. Llevo años trabajando con la palabra, la narrativa y los símbolos, y sé que lo que decimos cobra otro sentido cuando aprendemos a leer lo que hay detrás.</p><p style="margin-top:12px">Desde 2022 publico obras literarias: <i>Cuentos que no me gustaron</i>, <i>Cuentos que la naranja no leyó</i> y <i>Cuentos que me contaron</i>. He participado en publicaciones de historia y cultura, como la revista por los 150 años de Canaguá, Venezuela.</p><p style="margin-top:12px">Soy el creador del método Walther, un método que nació desde mejorar la comunicación y se convirtió en un fundamento para pensar y narrar la vida, y su entrada la comparten quienes quieren escuchar y escribir mejor.</p></div>
+  </div>
+</div></section>
+
+<section id="horarios"><div class="wrap">
+  <div class="label" style="color:var(--rosa)">Reserva tu lugar</div>
+  <h2>Elige tu fecha y horario</h2>
+  <p>Selecciona el día y la hora en la que quieres participar y continúa con tu inscripción.<br>Los horarios se indican en hora de Colombia. Si te conectas desde otro país, verifica la equivalencia horaria.</p>
+  <div class="slots">
+    <div style="position:relative"><input type="radio" name="s" id="s1" value="lunes 28 de diciembre, 9:00 a. m."><label for="s1"><small>Lunes 28</small><b>9:00 a. m.</b><small>2 horas</small></label></div>
+    <div style="position:relative"><input type="radio" name="s" id="s2" value="lunes 28 de diciembre, 3:00 p. m."><label for="s2"><small>Lunes 28</small><b>3:00 p. m.</b><small>2 horas</small></label></div>
+    <div style="position:relative"><input type="radio" name="s" id="s3" value="miércoles 30 de diciembre, 9:00 a. m."><label for="s3"><small>Miércoles 30</small><b>9:00 a. m.</b><small>2 horas</small></label></div>
+    <div style="position:relative"><input type="radio" name="s" id="s4" value="miércoles 30 de diciembre, 3:00 p. m."><label for="s4"><small>Miércoles 30</small><b>3:00 p. m.</b><small>2 horas</small></label></div>
+  </div>
+  <p class="resumen" id="resumen">Selecciona un horario y continúa con tu inscripción.</p>
+  <p style="font-size:15px;color:var(--gris)">Hora de Colombia · Encuentro virtual · Duración de 2 horas</p>
+  <div class="valor">Valor de participación<b>50.000 COP o 15 USD</b><span style="display:block;font-size:14px;color:var(--gris);margin-top:4px">Por persona, para la fecha y el horario elegido.</span></div>
+  <div style="margin-top:20px"><a class="btn m" id="ins" href="#datos">Reservar mi cupo</a></div>
+</div></section>
+
+<section id="datos"><div class="wrap">
+  <div class="label">Tus datos de contacto</div>
+  <h2>Cuéntanos quién eres</h2>
+  <p>Necesitamos estos datos para saber quién eres, poder vincular tu pago a tu inscripción y enviarte el acceso al encuentro virtual.</p>
+  <form id="insform" style="margin-top:20px">
+    <div class="formcard">
+      <div class="campos">
+        <div class="campo full"><label for="f-horario">Horario</label>
+          <select id="f-horario">
+            <option value="" disabled selected>Selecciona tu horario</option>
+            <option value="s1">Lunes 28 de diciembre, 9:00 a. m.</option>
+            <option value="s2">Lunes 28 de diciembre, 3:00 p. m.</option>
+            <option value="s3">Miércoles 30 de diciembre, 9:00 a. m.</option>
+            <option value="s4">Miércoles 30 de diciembre, 3:00 p. m.</option>
+          </select>
+        </div>
+        <div class="campo"><label for="f-nombre">Nombre completo</label><input id="f-nombre" type="text" placeholder="Tu nombre y apellido" required></div>
+        <div class="campo"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="tucorreo@ejemplo.com" required></div>
+        <div class="campo tel"><label for="f-whatsapp">WhatsApp</label>
+          <div class="filas">
+            <select id="f-cod">
+              <option value="+57">+57 CO</option>
+              <option value="+58">+58 VE</option>
+              <option value="+52">+52 MX</option>
+              <option value="+34">+34 ES</option>
+              <option value="+1">+1 US</option>
+              <option value="+54">+54 AR</option>
+              <option value="+56">+56 CL</option>
+              <option value="+51">+51 PE</option>
+              <option value="+593">+593 EC</option>
+              <option value="+507">+507 PA</option>
+              <option value="+49">+49 DE</option>
+              <option value="otro">Otro</option>
+            </select>
+            <input id="f-whatsapp" type="tel" required placeholder="Tu número">
+          </div>
+        </div>
+        <div class="campo"><label for="f-entero">¿Cómo te enteraste de este encuentro?</label>
+          <select id="f-entero">
+            <option value="">Selecciona una opción</option>
+            <option>Instagram</option>
+            <option>WhatsApp</option>
+            <option>Recomendación de alguien</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="enviar">
+        <button type="submit" class="btn m">Enviar mis datos</button>
+        <p class="ok-envio" id="ok-envio" style="display:none">Listo, recibimos tus datos. Ahora continúa con el pago.</p>
+        <p class="error-envio" id="error-envio" style="display:none">Hubo un problema al enviar. Escríbenos por WhatsApp y lo resolvemos.</p>
+      </div>
+    </div>
+  </form>
+  <p class="tail">Tu inscripción será efectiva una vez realizado el pago.</p>
+</div></section>
+
+<section id="pagos"><div class="wrap">
+  <h2>Elige cómo pagar</h2>
+  <div class="F2">
+    <div>Bre-B<span><button type="button" class="copiar" data-copiar="@Alejandra.RG">Copiar llave</button></span></div>
+    <div>Banco venezolano<span><span class="pend">[banco, tipo de cuenta, titular]</span></span></div>
+    <div>USDC / USDT<span>Escríbeme por WhatsApp: <button type="button" class="copiar" data-copiar="@alejandrarodriguez">Copiar usuario</button></span></div>
+  </div>
+  <p style="margin-top:20px;font-size:15px;color:var(--gris)">¿Necesitas otra opción de pago? Escríbeme por WhatsApp: <button type="button" class="copiar" data-copiar="@alejandrarodriguez">Copiar usuario</button></p>
+</div></section>
+
+<section id="preguntas"><div class="wrap G1">
+  <div class="label" style="color:var(--rosa)">Preguntas</div>
+  <h2>Por si aún tienes dudas</h2>
+  <details open><summary>¿Por qué este encuentro es necesario e indispensable para mí?</summary><p>Porque al final esto no es sobre ideas, es sobre tu vida.</p><p>No se trata de pensar lo posible y lo imposible en abstracto, sino de lo que vas a vivir el próximo año: tus decisiones, tu trabajo, tus relaciones, qué pasa en 2027.</p><p>Lo que no aprendas aquí y hoy no es para que se quede en tu cabeza: es lo que te va a abrir puertas para que conviertas tu vida en algo que se cumple, o en algo que solo se repite y no se alcanza.</p><p>Por eso es necesario aprender a identificarlo ahora, y no dejarlo para después: cada año que pasa repitiendo lo mismo es un año que no vuelve, y el tiempo no lo va a resolver por ti.</p></details>
+  <details><summary>¿Hay algo después?</summary><p>Sí. Lo que sigue depende de ti: el cambio real se logra con continuidad, aprendizaje y aplicación, los tres juntos. Por eso, si quieres llevarlo más allá de estas dos horas, puedes sumarte a nuestros programas individuales. Escríbenos con tus preguntas y te damos todos los detalles.</p></details>
+  <details><summary>¿Cómo recibo el acceso?</summary><p>Toda la información llegará al correo que registraste y también por WhatsApp.</p></details>
+  <details><summary>¿Puedo cambiar de horario?</summary><p>Sí, siempre y cuando sea con al menos 12 horas de antelación si se trata de cambio de día. Si es cambio de horario el mismo día, debes hacerlo al menos con 4 horas de anterioridad. Cuando el cambio se haya realizado, te enviaremos de nuevo los datos. De todas formas, si tienes dudas, no dudes en <a href="mailto:a.rodriguez@thinkinginsightful.com">contactarnos directamente</a>.</p></details>
+  <details><summary>¿Tengo otra pregunta?</summary><p>Contáctanos directamente <a href="mailto:a.rodriguez@thinkinginsightful.com">aquí</a> con tu duda.</p></details>
+</div></section>
+
+<section class="H2"><div class="wrap">
+  <h2>Haz que tu 2027 comience aquí.</h2>
+  <div>
+    <a class="btn m" href="#horarios">Reservar mi cupo</a>
+    <a class="btn ghost" href="https://wa.me/[NÚMERO CON CÓDIGO DE PAÍS]">Escribirme por WhatsApp</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Thinking Insightful · a.rodriguez@thinkinginsightful.com</div></footer>
+
+<script>
+  var sesiones = {
+    s1: { t: Date.UTC(2026,11,28,14,0), nombre: 'lunes 28 de diciembre, 9:00 a. m.' },
+    s2: { t: Date.UTC(2026,11,28,20,0), nombre: 'lunes 28 de diciembre, 3:00 p. m.' },
+    s3: { t: Date.UTC(2026,11,30,14,0), nombre: 'miércoles 30 de diciembre, 9:00 a. m.' },
+    s4: { t: Date.UTC(2026,11,30,20,0), nombre: 'miércoles 30 de diciembre, 3:00 p. m.' }
+  };
+  var orden = ['s1','s2','s3','s4'];
+  var elegida = null;
+  var etiqueta = document.getElementById('etiqueta');
+  function objetivo(){
+    if (elegida) return elegida;
+    for (var i = 0; i < orden.length; i++) if (sesiones[orden[i]].t > Date.now()) return orden[i];
+    return null;
+  }
+  function tick(){
+    var k = objetivo();
+    if (!k) {
+      etiqueta.innerHTML = 'Las sesiones ya pasaron.';
+      ['d','h','m','s'].forEach(function(id){ document.getElementById(id).textContent = '0'; });
+      return;
+    }
+    var s = sesiones[k];
+    etiqueta.innerHTML = (elegida ? 'Tu sesión: ' : 'Próxima sesión: ') + '<b id="nombre-sesion">' + s.nombre + '</b>';
+    var diff = Math.max(0, s.t - Date.now());
+    document.getElementById('d').textContent = Math.floor(diff / 86400000);
+    document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2,'0');
+    document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2,'0');
+    document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+  function seleccionarHorario(id, origen){
+    elegida = id;
+    document.getElementById('resumen').textContent = 'Tu sesión: ' + sesiones[id].nombre + ' · Hora de Colombia.';
+    document.getElementById('ins').textContent = 'Continuar mi inscripción';
+    var fh = document.getElementById('f-horario');
+    if (fh && origen !== 'form') fh.value = id;
+    var radio = document.getElementById(id);
+    if (radio && origen !== 'radio') radio.checked = true;
+    tick();
+  }
+  document.querySelectorAll('.slots input').forEach(function(r){
+    r.addEventListener('change', function(){ seleccionarHorario(r.id, 'radio'); });
+  });
+  var fh = document.getElementById('f-horario');
+  if (fh) fh.addEventListener('change', function(){ if (fh.value) seleccionarHorario(fh.value, 'form'); });
+
+  document.querySelectorAll('.copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var valor = b.getAttribute('data-copiar');
+      navigator.clipboard.writeText(valor).then(function(){
+        var orig = b.textContent;
+        b.textContent = '¡Copiado!';
+        setTimeout(function(){ b.textContent = orig; }, 1500);
+      });
+    });
+  });
+
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbz7qXzKmj9Vrc3qgl2IuEKhdhXJOkvayhyl3YJzhi8m4g_931IGoBTHrNKVw5LSm1Y0/exec';
+  document.getElementById('insform').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var ok = document.getElementById('ok-envio'), err = document.getElementById('error-envio');
+    ok.style.display = 'none'; err.style.display = 'none';
+    var datos = {
+      nombre: document.getElementById('f-nombre').value,
+      email: document.getElementById('f-email').value,
+      whatsapp: document.getElementById('f-cod').value + ' ' + document.getElementById('f-whatsapp').value,
+      horario: elegida ? sesiones[elegida].nombre : document.getElementById('f-horario').value,
+      entero: document.getElementById('f-entero').value
+    };
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(datos) })
+      .then(function(){ ok.style.display = 'block'; ev.target.reset(); })
+      .catch(function(){ err.style.display = 'block'; });
+  });
+</script>
+</body></html>
