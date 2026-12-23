@@ -88,6 +88,9 @@ p{margin-bottom:14px;max-width:720px}
 .formcard .enviar .btn{width:100%;text-align:center;margin:0}
 .ok-envio{color:var(--menta);font-weight:700;margin-top:14px}
 .error-envio{color:var(--rosa);font-weight:700;margin-top:14px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:girar .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes girar{to{transform:rotate(360deg)}}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:700px){.formcard .campos{grid-template-columns:1fr}}
 /* F2 */
 .F2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
@@ -230,7 +233,9 @@ footer{padding:40px 0;font-size:14px;color:var(--gris)}
         </div>
       </div>
       <div class="enviar">
-        <button type="submit" class="btn m">Enviar mis datos</button>
+        <button type="submit" class="btn m" id="btn-enviar">
+          <span id="btn-enviar-texto">Enviar mis datos</span>
+        </button>
         <p class="ok-envio" id="ok-envio" style="display:none"></p>
         <p class="error-envio" id="error-envio" style="display:none">Hubo un problema al enviar. Escríbenos por WhatsApp y lo resolvemos.</p>
       </div>
@@ -331,10 +336,13 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   });
 
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbz7qXzKmj9Vrc3qgl2IuEKhdhXJOkvayhyl3YJzhi8m4g_931IGoBTHrNKVw5LSm1Y0/exec';
+  var btnEnviar = document.getElementById('btn-enviar'), btnEnviarTexto = document.getElementById('btn-enviar-texto');
   document.getElementById('insform').addEventListener('submit', function(ev){
     ev.preventDefault();
     var ok = document.getElementById('ok-envio'), err = document.getElementById('error-envio');
     ok.style.display = 'none'; err.style.display = 'none';
+    btnEnviar.disabled = true;
+    btnEnviarTexto.innerHTML = '<span class="spinner"></span>Enviando...';
     var datos = {
       nombre: document.getElementById('f-nombre').value,
       email: document.getElementById('f-email').value,
@@ -346,8 +354,13 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
       .then(function(){
         ok.textContent = '¡Perfecto, recibimos tus datos! Te enviamos un correo con los detalles para realizar el pago a ' + datos.email + '. Cuando lo recibamos, tu inscripción queda confirmada y recibirás la invitación al encuentro con el acceso.';
         ok.style.display = 'block'; ev.target.reset();
+        btnEnviarTexto.textContent = 'Datos enviados ✓';
       })
-      .catch(function(){ err.style.display = 'block'; });
+      .catch(function(){
+        err.style.display = 'block';
+        btnEnviar.disabled = false;
+        btnEnviarTexto.textContent = 'Enviar mis datos';
+      });
   });
 </script>
 </body></html>
